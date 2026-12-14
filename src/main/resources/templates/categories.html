@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<!-- Name: Zijian Zheng / Student ID: 1580881 / BIT235 Assessment 2 Part B -->
+<head th:replace="~{fragments/layout :: head('Categories')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<div th:replace="~{fragments/layout :: messages}"></div>
+
+<div class="page">
+    <aside th:replace="~{fragments/layout :: sideNav}"></aside>
+
+    <main class="content">
+        <section class="panel">
+            <h1>Categories</h1>
+            <p class="subtitle">Select a category to see the articles filed under it.</p>
+
+            <table class="list">
+                <thead>
+                <tr>
+                    <th>Category</th>
+                    <th>Description</th>
+                    <th>Articles</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="c : ${categories}">
+                    <td><a th:href="@{'/categories/' + ${c.id}}" th:text="${c.name}">History</a></td>
+                    <td th:text="${c.description}">Past events</td>
+                    <td th:text="${c.articleCount}">1</td>
+                </tr>
+                </tbody>
+            </table>
+
+            <p class="hint" th:if="${#lists.isEmpty(categories)}">No categories have been created yet.</p>
+        </section>
+    </main>
+</div>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<!-- Name: Zijian Zheng / Student ID: 1580881 / BIT235 Assessment 2 Part B -->
+<head th:replace="~{fragments/layout :: head(${category.name})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<div th:replace="~{fragments/layout :: messages}"></div>
+
+<div class="page">
+    <aside th:replace="~{fragments/layout :: sideNav}"></aside>
+
+    <main class="content">
+        <section class="panel">
+            <h1>Category: <span th:text="${category.name}">History</span></h1>
+            <p class="subtitle" th:text="${category.description} ?: 'Articles in this category.'"></p>
+
+            <article class="article-card" th:each="a : ${articles}">
+                <h2><a th:href="@{'/articles/' + ${a.id}}" th:text="${a.title}">American Revolution</a></h2>
+                <p class="meta" th:text="${#temporals.format(a.createdDate, 'd MMMM yyyy')}">20 March 2023</p>
+                <p th:text="${a.preview} + '...'"></p>
+                <a class="read-more" th:href="@{'/articles/' + ${a.id}}">Read more &gt;&gt;</a>
+            </article>
+
+            <p class="hint" th:if="${#lists.isEmpty(articles)}">
+                This category does not contain any articles yet.
+            </p>
+        </section>
+    </main>
+</div>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

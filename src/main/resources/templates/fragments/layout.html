@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<!--
+    Name: Zijian Zheng
+    Student ID: 1580881
+    BIT235 Assessment 2 Part B
+
+    Shared layout fragments: head, navigation pane, message banner and footer.
+    Every page includes these with th:replace so the navigation stays identical
+    on every screen.
+-->
+<head th:fragment="head(pageTitle)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${pageTitle} + ' - Wiki Application'">Wiki Application</title>
+    <link rel="icon" type="image/svg+xml" th:href="@{/images/logo.svg}">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<!-- ============================ Navigation pane ============================ -->
+<header th:fragment="header" class="site-header">
+    <div class="header-inner">
+        <a class="brand" th:href="@{/}">
+            <img th:src="@{/images/logo.svg}" alt="Wiki logo" class="logo">
+            <span>Wiki Application</span>
+        </a>
+        <nav class="top-nav">
+            <a th:href="@{/}">Home</a>
+            <a th:href="@{/articles}">Articles</a>
+            <a th:href="@{/categories}">Categories</a>
+            <a th:href="@{/admin/articles}">Admin</a>
+            <a th:if="${loggedIn}" th:href="@{/logout}" class="logout">Logout</a>
+        </nav>
+    </div>
+</header>
+
+<!-- ========================= Message / error banners ======================= -->
+<div th:fragment="messages" class="messages">
+    <div class="flash success" th:if="${message}" th:text="${message}"></div>
+    <div class="flash error" th:if="${error}" th:text="${error}"></div>
+</div>
+
+<!-- ===================== Left column: category list ======================= -->
+<aside th:fragment="sideNav" class="side-nav">
+    <h3>Categories</h3>
+    <ul>
+        <li th:each="cat : ${navCategories}">
+            <a th:href="@{'/categories/' + ${cat.id}}" th:text="${cat.name}">History</a>
+        </li>
+        <li th:if="${#lists.isEmpty(navCategories)}">
+            <span class="hint">No categories yet.</span>
+        </li>
+    </ul>
+</aside>
+
+<!-- ============================ Script include ============================= -->
+<th:block th:fragment="scripts">
+    <script th:src="@{/js/validation.js}"></script>
+</th:block>
+
+<!-- ================================ Footer ================================= -->
+<footer th:fragment="footer" class="site-footer">
+    <p>BIT235 Object Oriented Programming &middot; Wiki content management system</p>
+    <p>Web master: <strong>Zijian Zheng</strong> &middot; Student ID 1580881</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<!-- Name: Zijian Zheng / Student ID: 1580881 / BIT235 Assessment 2 Part B -->
+<head th:replace="~{fragments/layout :: head('Articles')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<div th:replace="~{fragments/layout :: messages}"></div>
+
+<div class="page">
+    <aside th:replace="~{fragments/layout :: sideNav}"></aside>
+
+    <main class="content">
+        <section class="panel">
+            <h1>All Articles</h1>
+            <p class="subtitle">Everyone can read the wiki. Only a logged in admin can edit it.</p>
+
+            <article class="article-card" th:each="a : ${articles}">
+                <h2><a th:href="@{'/articles/' + ${a.id}}" th:text="${a.title}">Ants</a></h2>
+                <p class="meta">
+                    <span th:text="${#temporals.format(a.createdDate, 'd MMMM yyyy')}">2 April 2023</span>
+                    &middot;
+                    <a th:href="@{'/categories/' + ${a.category.id}}" th:text="${a.category.name}">Science</a>
+                </p>
+                <p th:text="${a.preview} + '...'"></p>
+                <a class="read-more" th:href="@{'/articles/' + ${a.id}}">Read more &gt;&gt;</a>
+            </article>
+
+            <p class="hint" th:if="${#lists.isEmpty(articles)}">There are no articles yet.</p>
+        </section>
+    </main>
+</div>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

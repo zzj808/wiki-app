@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<!-- Name: Zijian Zheng / Student ID: 1580881 / BIT235 Assessment 2 Part B -->
+<head th:replace="~{fragments/layout :: head(${formTitle})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<div th:replace="~{fragments/layout :: messages}"></div>
+
+<div class="page">
+    <aside th:replace="~{fragments/layout :: sideNav}"></aside>
+
+    <main class="content">
+        <section class="panel">
+            <h1 th:text="${formTitle}">Create New Category</h1>
+            <p class="subtitle">A category groups articles that belong to the same topic.</p>
+
+            <form id="categoryForm" method="post"
+                  th:action="${category.id} == null ? @{/admin/categories} : @{'/admin/categories/' + ${category.id}}">
+
+                <div class="form-row">
+                    <label for="name">Category name *</label>
+                    <input type="text" id="name" name="name" required minlength="2" maxlength="60"
+                           th:value="${category.name}" placeholder="e.g. History">
+                    <span class="field-error" th:if="${#fields.hasErrors('category.name')}"
+                          th:errors="${category.name}">error</span>
+                </div>
+
+                <div class="form-row">
+                    <label for="description">Description</label>
+                    <input type="text" id="description" name="description" maxlength="255"
+                           th:value="${category.description}" placeholder="Short description (optional)">
+                    <span class="field-error" th:if="${#fields.hasErrors('category.description')}"
+                          th:errors="${category.description}">error</span>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn">Save Category</button>
+                    <a class="btn secondary" th:href="@{/admin/categories}">Cancel</a>
+                </div>
+            </form>
+        </section>
+    </main>
+</div>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

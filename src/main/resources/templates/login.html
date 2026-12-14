@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<!-- Name: Zijian Zheng / Student ID: 1580881 / BIT235 Assessment 2 Part B -->
+<head th:replace="~{fragments/layout :: head('Login')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<div th:replace="~{fragments/layout :: messages}"></div>
+
+<div class="page single">
+    <main class="content">
+        <section class="panel login-panel">
+            <h1>Admin Login</h1>
+            <p class="subtitle">Log in to reach the admin console and edit the wiki.</p>
+
+            <div class="flash error" th:if="${error}" th:text="${error}"></div>
+            <div class="flash success" th:if="${message}" th:text="${message}"></div>
+            <div class="flash error" th:if="${loginRequired}">
+                Please log in before opening the admin console.
+            </div>
+
+            <!-- novalidate is NOT used: the browser checks the fields first (HTML validation)
+                 and validation.js adds a second check before the form is sent. -->
+            <form th:action="@{/login}" method="post" class="validate-login" id="loginForm">
+                <input type="hidden" name="redirect" th:value="${redirect}">
+
+                <div class="form-row">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required minlength="1"
+                           maxlength="30" autocomplete="username" th:value="${username}">
+                </div>
+
+                <div class="form-row">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required minlength="1"
+                           maxlength="60" autocomplete="current-password">
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn">Log In</button>
+                    <a class="btn secondary" th:href="@{/register}">Register</a>
+                </div>
+            </form>
+
+            <p class="hint">Test account for marking: username <strong>1</strong>, password <strong>1</strong>.</p>
+        </section>
+    </main>
+</div>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

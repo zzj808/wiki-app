@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Wiki logo">
+    <!-- Wiki book logo used in the header of every page -->
+    <rect x="2" y="2" width="60" height="60" rx="12" fill="#2563eb"/>
+    <path d="M16 18h13c3 0 5 2 5 5v25c0-3-2-5-5-5H16z" fill="#ffffff" opacity=".95"/>
+    <path d="M48 18H35c-3 0-5 2-5 5v25c0-3 2-5 5-5h13z" fill="#ffffff" opacity=".75"/>
+    <path d="M20 26h9M20 32h9" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/>
+</svg>
