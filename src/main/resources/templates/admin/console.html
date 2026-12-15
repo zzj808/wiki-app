@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<!-- Name: Zijian Zheng / Student ID: 1580881 / BIT235 Assessment 2 Part B -->
+<head th:replace="~{fragments/layout :: head('Admin')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<div th:replace="~{fragments/layout :: messages}"></div>
+
+<div class="page">
+    <section class="hero">
+        <p class="eyebrow">Workspace</p>
+        <h1>Manage articles</h1>
+        <p class="subtitle">Create, update, and remove articles from MP Wiki.</p>
+
+        <div class="console-actions">
+            <a class="btn secondary" th:href="@{/admin/articles/delete}">Delete articles</a>
+            <a class="btn secondary" th:href="@{/admin/categories/delete}">Delete categories</a>
+            <a class="btn secondary" th:href="@{/admin/users}">Manage users</a>
+            <a class="btn secondary" th:href="@{/admin/register}">+ Add Admin</a>
+            <a class="btn" th:href="@{/admin/articles/new}">+ Create article</a>
+            <a class="btn secondary" th:href="@{/admin/categories/new}">+ Create category</a>
+        </div>
+    </section>
+
+    <table class="admin-table">
+        <thead>
+        <tr>
+            <th>Article</th>
+            <th>Category</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="a : ${articles}">
+            <td th:text="${a.title}">Welcome to the community</td>
+            <td><span class="badge" th:text="${a.category.name}">Community</span></td>
+            <td class="actions">
+                <a th:href="@{'/admin/articles/' + ${a.id} + '/edit'}">Edit</a>
+                <a class="danger-link" th:href="@{'/admin/articles/' + ${a.id} + '/delete'}">Delete</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <p class="hint" th:if="${#lists.isEmpty(articles)}">No articles yet. Use + Create article.</p>
+</div>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

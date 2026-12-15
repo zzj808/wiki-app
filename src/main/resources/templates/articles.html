@@ -7,27 +7,43 @@
 <div th:replace="~{fragments/layout :: messages}"></div>
 
 <div class="page">
-    <aside th:replace="~{fragments/layout :: sideNav}"></aside>
+    <section class="hero">
+        <p class="eyebrow">The knowledge library</p>
+        <h1>All articles</h1>
+        <p class="subtitle">Browse articles and follow a category to explore related topics.</p>
+    </section>
 
-    <main class="content">
-        <section class="panel">
-            <h1>All Articles</h1>
-            <p class="subtitle">Everyone can read the wiki. Only a logged in admin can edit it.</p>
+    <section class="search-panel">
+        <div>
+            <h3>Find something to learn</h3>
+            <p class="hint">Search article titles, content, and categories.</p>
+        </div>
+        <form th:action="@{/articles}" method="get">
+            <input type="search" name="q" th:value="${q}" placeholder="Try a topic or keyword">
+            <button type="submit" class="btn">Search</button>
+        </form>
+    </section>
 
-            <article class="article-card" th:each="a : ${articles}">
-                <h2><a th:href="@{'/articles/' + ${a.id}}" th:text="${a.title}">Ants</a></h2>
-                <p class="meta">
-                    <span th:text="${#temporals.format(a.createdDate, 'd MMMM yyyy')}">2 April 2023</span>
-                    &middot;
-                    <a th:href="@{'/categories/' + ${a.category.id}}" th:text="${a.category.name}">Science</a>
-                </p>
-                <p th:text="${a.preview} + '...'"></p>
-                <a class="read-more" th:href="@{'/articles/' + ${a.id}}">Read more &gt;&gt;</a>
-            </article>
+    <div class="chips">
+        <a class="chip" th:classappend="${selectedCategory == null} ? 'active'" th:href="@{/articles}">All</a>
+        <a class="chip" th:each="c : ${categories}"
+           th:href="@{/articles(category=${c.id}, q=${q})}"
+           th:classappend="${selectedCategory != null and selectedCategory == c.id} ? 'active'"
+           th:text="${c.name}">Community</a>
+    </div>
 
-            <p class="hint" th:if="${#lists.isEmpty(articles)}">There are no articles yet.</p>
-        </section>
-    </main>
+    <div class="row-list">
+        <article class="article-row" th:each="a : ${articles}">
+            <div>
+                <span class="badge" th:text="${a.category.name}">Community</span>
+                <h3><a th:href="@{'/articles/' + ${a.id}}" th:text="${a.title}">Welcome to the community</a></h3>
+                <p th:text="${a.preview}">Article preview.</p>
+            </div>
+            <a class="side read-article" th:href="@{'/articles/' + ${a.id}}">Read article &rarr;</a>
+        </article>
+    </div>
+
+    <p class="hint" th:if="${#lists.isEmpty(articles)}">No articles match your search.</p>
 </div>
 
 <footer th:replace="~{fragments/layout :: footer}"></footer>

@@ -42,6 +42,28 @@ public class ArticleService {
         return articleRepository.findByCategoryIdOrderByCreatedDateDesc(categoryId);
     }
 
+    /**
+     * Filters articles by a free-text keyword and an optional category.
+     * The keyword matches the title, the content or the category name.
+     */
+    public List<Article> search(String keyword, Long categoryId) {
+        String q = keyword == null ? "" : keyword.trim().toLowerCase();
+        return findAll().stream().filter(article -> {
+            if (categoryId != null && article.getCategory() != null
+                    && !article.getCategory().getId().equals(categoryId)) {
+                return false;
+            }
+            if (q.isEmpty()) {
+                return true;
+            }
+            String title = article.getTitle() == null ? "" : article.getTitle().toLowerCase();
+            String body = article.getContent() == null ? "" : article.getContent().toLowerCase();
+            String cat = article.getCategory() == null || article.getCategory().getName() == null
+                    ? "" : article.getCategory().getName().toLowerCase();
+            return title.contains(q) || body.contains(q) || cat.contains(q);
+        }).toList();
+    }
+
     public Optional<Article> findById(Long id) {
         return articleRepository.findById(id);
     }

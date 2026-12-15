@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<!-- Name: Zijian Zheng / Student ID: 1580881 / BIT235 Assessment 2 Part B -->
+<head th:replace="~{fragments/layout :: head('Delete articles')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<div th:replace="~{fragments/layout :: messages}"></div>
+
+<div class="page">
+    <a class="back-link" th:href="@{/admin}">&larr; Back to Admin</a>
+
+    <section class="hero">
+        <p class="eyebrow">Admin console</p>
+        <h1>Delete articles</h1>
+        <p class="subtitle">Remove articles that are no longer needed. This action cannot be undone.</p>
+    </section>
+
+    <div class="row-list">
+        <article class="article-row" th:each="a : ${articles}">
+            <div>
+                <span class="badge" th:text="${a.category.name}">Technology</span>
+                <h3 th:text="${a.title}">Machine Learning</h3>
+                <p th:text="${a.preview} + '...'">Preview.</p>
+            </div>
+            <a class="btn danger small" th:href="@{'/admin/articles/' + ${a.id} + '/delete'}">Delete</a>
+        </article>
+    </div>
+
+    <p class="hint" th:if="${#lists.isEmpty(articles)}">There are no articles to delete.</p>
+</div>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

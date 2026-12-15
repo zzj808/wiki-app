@@ -13,6 +13,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
 
@@ -42,17 +43,22 @@ public class ArticleController {
         return "article";
     }
 
-    /** A single category and every article inside it. */
+    /** A single category and every article inside it, with the filter chips shown. */
     @GetMapping("/categories/{id}")
-    public String viewCategory(@PathVariable Long id, Model model) {
+    public String viewCategory(@PathVariable Long id,
+                               @RequestParam(required = false) String q,
+                               Model model) {
         Category category = categoryService.findById(id).orElse(null);
         if (category == null) {
             model.addAttribute("message", "That category does not exist.");
             return "not-found";
         }
-        List<Article> articles = articleService.findByCategory(id);
+        List<Article> articles = articleService.search(q, id);
         model.addAttribute("category", category);
         model.addAttribute("articles", articles);
+        model.addAttribute("q", q);
+        model.addAttribute("selectedCategory", id);
+        model.addAttribute("categories", categoryService.findAll());
         return "category";
     }
 }

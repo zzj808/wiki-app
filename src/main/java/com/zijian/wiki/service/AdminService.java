@@ -8,7 +8,9 @@ package com.zijian.wiki.service;
 import com.zijian.wiki.model.Admin;
 import com.zijian.wiki.repository.AdminRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
 import java.util.Optional;
 
 /**
@@ -67,5 +69,20 @@ public class AdminService {
 
     public boolean usernameExists(String username) {
         return username != null && adminRepository.existsByUsername(username.trim());
+    }
+
+    /** All registered accounts sorted by username, used by the manage accounts page. */
+    public List<Admin> findAll() {
+        return adminRepository.findAllByOrderByUsernameAsc();
+    }
+
+    public Optional<Admin> findById(Long id) {
+        return adminRepository.findById(id);
+    }
+
+    /** Deletes an account. The controller stops the current account deleting itself. */
+    @Transactional
+    public void deleteById(Long id) {
+        adminRepository.deleteById(id);
     }
 }

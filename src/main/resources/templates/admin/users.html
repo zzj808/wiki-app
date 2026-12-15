@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<!-- Name: Zijian Zheng / Student ID: 1580881 / BIT235 Assessment 2 Part B -->
+<head th:replace="~{fragments/layout :: head('Manage accounts')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<div th:replace="~{fragments/layout :: messages}"></div>
+
+<div class="page">
+    <section class="hero">
+        <p class="eyebrow">Administration</p>
+        <h1>Manage accounts</h1>
+        <p class="subtitle">View registered users and administrators, or remove an account.</p>
+        <div class="console-actions">
+            <a class="btn secondary" th:href="@{/admin}">Back to Admin</a>
+            <a class="btn" th:href="@{/admin/register}">+ Add Admin</a>
+        </div>
+    </section>
+
+    <h2 style="margin:10px 0 16px;">Administrators</h2>
+
+    <table class="admin-table">
+        <thead>
+        <tr>
+            <th>Username</th>
+            <th>Role</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="u : ${accounts}">
+            <td th:text="${u.username}">Admin</td>
+            <td><span class="badge">Admin</span></td>
+            <td>
+                <span th:if="${u.username == currentAdmin}">Current account</span>
+                <a th:if="${u.username != currentAdmin}" class="danger-link"
+                   th:href="@{'/admin/users/' + ${u.id} + '/delete'}">Delete</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

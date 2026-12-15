@@ -18,12 +18,9 @@ import org.springframework.context.annotation.Configuration;
 import java.time.LocalDate;
 
 /**
- * Fills an empty database with one test admin and some sample wiki content, so
- * the marker can open the application straight after extraction and log in.
- *
- * The test account "1" / "1" is only there to make marking easy and would be
- * removed before the application went into production. Its password is hashed
- * exactly like every other admin password.
+ * Fills the database with the demo accounts and sample wiki content shown in the
+ * assessment screenshots. Everything is added only when it is missing, so running
+ * the application again never duplicates records.
  */
 @Configuration
 public class DataInitializer implements CommandLineRunner {
@@ -50,49 +47,63 @@ public class DataInitializer implements CommandLineRunner {
     }
 
     private void seedAdmins() {
-        if (adminRepository.count() > 0) {
+        ensureAdmin("Admin", "admin123");
+        ensureAdmin("zijian", "123");
+        ensureAdmin("Richard", "123456");
+        ensureAdmin("Paul", "123456");
+        ensureAdmin("Daniel", "123456");
+        ensureAdmin("Eric", "123456");
+        ensureAdmin("Shupeng", "123456");
+    }
+
+    private void ensureAdmin(String username, String plainPassword) {
+        if (adminRepository.existsByUsername(username)) {
             return;
         }
-        // Test record required by the assessment brief: username 1, password 1.
-        adminRepository.save(new Admin("1", passwordService.hash("1")));
-        // Personal account carried over from Part A.
-        adminRepository.save(new Admin("zijian", passwordService.hash("123")));
+        adminRepository.save(new Admin(username, passwordService.hash(plainPassword)));
     }
 
     private void seedContent() {
-        if (categoryRepository.count() > 0) {
-            return;
+        Category community = ensureCategory("Community",
+                "Shared notes, guides and ideas from the community.");
+        Category programming = ensureCategory("Programming",
+                "Programming languages and software development ideas.");
+        Category technology = ensureCategory("Technology",
+                "Technology, the web and digital systems.");
+
+        ensureArticle("Welcome to the community",
+                "This wiki is a shared place for useful notes, guides, and ideas. "
+                        + "Browse the categories or open an article to learn more.",
+                LocalDate.of(2024, 1, 12), community);
+
+        ensureArticle("Getting started with Java",
+                "Java is a general-purpose programming language built around readable code "
+                        + "and a virtual machine that runs on many different platforms.",
+                LocalDate.of(2024, 2, 3), programming);
+
+        ensureArticle("A brief history of the web",
+                "The World Wide Web began as a way to share information between researchers. "
+                        + "Today it connects people, ideas, and services around the globe.",
+                LocalDate.of(2024, 3, 8), technology);
+
+        ensureArticle("Machine Learning",
+                "Machine Learning (ML) is a subset of artificial intelligence that enables "
+                        + "systems to learn patterns from data and make predictions or decisions "
+                        + "without explicit programming. It is widely used in domains like image "
+                        + "recognition, speech processing, recommendation systems, and autonomous systems.",
+                LocalDate.of(2024, 4, 15), technology);
+    }
+
+    private Category ensureCategory(String name, String description) {
+        return categoryRepository.findByName(name).orElseGet(() ->
+                categoryRepository.save(new Category(name, description)));
+    }
+
+    private void ensureArticle(String title, String content, LocalDate date, Category category) {
+        boolean exists = articleRepository.findAll().stream()
+                .anyMatch(article -> title.equals(article.getTitle()));
+        if (!exists) {
+            articleRepository.save(new Article(title, content, date, category));
         }
-        Category history = categoryRepository.save(new Category("History", "Past events and revolutions."));
-        Category science = categoryRepository.save(new Category("Science", "Biology and the natural world."));
-        Category technology = categoryRepository.save(new Category("Technology",
-                "Software engineering and programming ideas."));
-
-        articleRepository.save(new Article(
-                "American Revolution",
-                "The American Revolution was an ideological and political revolution that occurred in "
-                        + "British America between 1765 and 1791. The Americans in the Thirteen Colonies "
-                        + "formed independent states that defeated the British in the American Revolutionary "
-                        + "War (1775-1783), gaining independence from the British Crown and establishing the "
-                        + "United States as the first nation-state founded on Enlightenment principles of "
-                        + "liberal democracy.",
-                LocalDate.of(2023, 3, 20), history));
-
-        articleRepository.save(new Article(
-                "Ants",
-                "Ants are eusocial insects of the family Formicidae and, along with the related wasps and "
-                        + "bees, belong to the order Hymenoptera. Ants evolved from vespoid wasp ancestors in "
-                        + "the Cretaceous period. More than 13,800 of an estimated total of 22,000 species "
-                        + "have been classified.",
-                LocalDate.of(2023, 4, 2), science));
-
-        articleRepository.save(new Article(
-                "Object-oriented programming",
-                "Object-oriented programming (OOP) is a programming paradigm based on the concept of "
-                        + "\"objects\", which can contain data and code. The data is in the form of fields, "
-                        + "and the code is in the form of procedures. A common feature of objects is that "
-                        + "procedures (methods) can access and modify the data fields of the object they "
-                        + "belong to.",
-                LocalDate.of(2023, 5, 18), technology));
     }
 }

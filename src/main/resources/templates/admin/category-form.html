@@ -7,39 +7,35 @@
 <div th:replace="~{fragments/layout :: messages}"></div>
 
 <div class="page">
-    <aside th:replace="~{fragments/layout :: sideNav}"></aside>
+    <a class="back-link" th:href="@{/admin}">&larr; Back to Admin</a>
 
-    <main class="content">
-        <section class="panel">
-            <h1 th:text="${formTitle}">Create New Category</h1>
-            <p class="subtitle">A category groups articles that belong to the same topic.</p>
+    <div class="confirm-card" style="max-width:520px;">
+        <p class="eyebrow" style="text-transform:uppercase;letter-spacing:.12em;font-size:.75rem;color:#6b7280;font-weight:700;margin:0 0 4px;">Admin console</p>
+        <h1 style="margin:0 0 20px;" th:text="${formTitle}">Create new category</h1>
 
-            <form id="categoryForm" method="post"
-                  th:action="${category.id} == null ? @{/admin/categories} : @{'/admin/categories/' + ${category.id}}">
+        <form id="categoryForm" method="post"
+              th:action="${category.id} == null ? @{/admin/categories} : @{'/admin/categories/' + ${category.id}}">
 
-                <div class="form-row">
-                    <label for="name">Category name *</label>
-                    <input type="text" id="name" name="name" required minlength="2" maxlength="60"
-                           th:value="${category.name}" placeholder="e.g. History">
-                    <span class="field-error" th:if="${#fields.hasErrors('category.name')}"
-                          th:errors="${category.name}">error</span>
-                </div>
+            <div class="form-row">
+                <label for="name">Category name</label>
+                <input type="text" id="name" name="name" required minlength="2" maxlength="60"
+                       th:value="${category.name}" placeholder="e.g. Business">
+                <span class="field-error" th:if="${#fields.hasErrors('category.name')}"
+                      th:errors="${category.name}">error</span>
+            </div>
 
-                <div class="form-row">
-                    <label for="description">Description</label>
-                    <input type="text" id="description" name="description" maxlength="255"
-                           th:value="${category.description}" placeholder="Short description (optional)">
-                    <span class="field-error" th:if="${#fields.hasErrors('category.description')}"
-                          th:errors="${category.description}">error</span>
-                </div>
+            <div class="form-row">
+                <label for="description">Description</label>
+                <input type="text" id="description" name="description" maxlength="255"
+                       th:value="${category.description}" placeholder="Short description (optional)">
+            </div>
 
-                <div class="form-actions">
-                    <button type="submit" class="btn">Save Category</button>
-                    <a class="btn secondary" th:href="@{/admin/categories}">Cancel</a>
-                </div>
-            </form>
-        </section>
-    </main>
+            <div class="form-actions">
+                <a class="btn secondary" th:href="@{/admin}">Cancel</a>
+                <button type="submit" class="btn">Create category</button>
+            </div>
+        </form>
+    </div>
 </div>
 
 <footer th:replace="~{fragments/layout :: footer}"></footer>

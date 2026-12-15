@@ -7,31 +7,31 @@
 <div th:replace="~{fragments/layout :: messages}"></div>
 
 <div class="page">
-    <aside th:replace="~{fragments/layout :: sideNav}"></aside>
+    <section class="hero">
+        <p class="eyebrow">A place to learn and share</p>
+        <h1>Welcome to MP Wiki, <span th:text="${currentAdmin ?: 'Guest'}">Richard</span></h1>
+        <p class="subtitle">Explore practical guides, ideas, and notes from the community.</p>
+        <a class="btn" th:href="@{/articles}">Browse all articles</a>
+    </section>
 
-    <main class="content">
-        <section class="panel">
-            <h1>Recent Articles</h1>
-            <p class="subtitle"
-               th:text="${articleCount} + ' articles in the wiki, showing the newest ' + ${#lists.size(recentArticles)} + '.'">
-                3 articles in the wiki.
-            </p>
+    <div class="section-head">
+        <div>
+            <p class="eyebrow">Fresh from the community</p>
+            <h2>Recent articles</h2>
+        </div>
+        <a th:href="@{/articles}">View all articles &rarr;</a>
+    </div>
 
-            <!-- Each preview is the first 150 characters plus a Read more link. -->
-            <article class="article-card" th:each="a : ${recentArticles}">
-                <h2><a th:href="@{'/articles/' + ${a.id}}" th:text="${a.title}">American Revolution</a></h2>
-                <p class="meta">
-                    <span th:text="${#temporals.format(a.createdDate, 'd MMMM yyyy')}">20 March 2023</span>
-                    &middot;
-                    <a th:href="@{'/categories/' + ${a.category.id}}" th:text="${a.category.name}">History</a>
-                </p>
-                <p th:text="${a.preview} + '...'">The American Revolution was an ideological...</p>
-                <a class="read-more" th:href="@{'/articles/' + ${a.id}}">Read more &gt;&gt;</a>
-            </article>
+    <div class="card-grid">
+        <article class="article-card" th:each="a : ${recentArticles}">
+            <span class="badge" th:text="${a.category.name}">Technology</span>
+            <h2><a th:href="@{'/articles/' + ${a.id}}" th:text="${a.title}">Machine Learning</a></h2>
+            <p th:text="${a.preview}">Article preview text.</p>
+            <a class="read-more" th:href="@{'/articles/' + ${a.id}}">Read more &rarr;</a>
+        </article>
+    </div>
 
-            <p class="hint" th:if="${#lists.isEmpty(recentArticles)}">No articles have been written yet.</p>
-        </section>
-    </main>
+    <p class="hint" th:if="${#lists.isEmpty(recentArticles)}">No articles have been written yet.</p>
 </div>
 
 <footer th:replace="~{fragments/layout :: footer}"></footer>

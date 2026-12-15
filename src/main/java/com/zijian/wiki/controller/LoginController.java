@@ -40,7 +40,7 @@ public class LoginController {
 
         // Already logged in, no need to show the form again.
         if (session.getAttribute(AdminAuthInterceptor.SESSION_ADMIN) != null) {
-            return "redirect:/admin/articles";
+            return "redirect:/home";
         }
         model.addAttribute("loginRequired", required != null);
         model.addAttribute("redirect", redirect);
@@ -70,7 +70,7 @@ public class LoginController {
         if (redirect != null && redirect.startsWith("/")) {
             return "redirect:" + redirect;
         }
-        return "redirect:/admin/articles";
+        return "redirect:/home";
     }
 
     @GetMapping("/register")

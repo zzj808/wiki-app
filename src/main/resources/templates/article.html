@@ -7,28 +7,18 @@
 <div th:replace="~{fragments/layout :: messages}"></div>
 
 <div class="page">
-    <aside th:replace="~{fragments/layout :: sideNav}"></aside>
+    <section class="hero">
+        <p class="eyebrow" th:text="${article.category.name}">Community</p>
+        <h1 th:text="${article.title}">Welcome to the community</h1>
+        <p class="meta" th:text="'Created ' + ${#temporals.format(article.createdDate, 'd MMMM yyyy')}">Created 12 January 2024</p>
+    </section>
 
-    <main class="content">
-        <section class="panel">
-            <h1 th:text="${article.title}">American Revolution</h1>
-            <p class="meta">
-                <!-- The category name is a link to all articles in that category. -->
-                Created:
-                <span th:text="${#temporals.format(article.createdDate, 'd MMMM yyyy')}">20 March 2023</span>
-                &middot; Category:
-                <a th:href="@{'/categories/' + ${article.category.id}}" th:text="${article.category.name}">History</a>
-            </p>
-
-            <!-- th:text escapes the content, so any HTML typed by an admin is shown as text
-                 instead of being executed by the browser (XSS protection). -->
-            <div class="article-body" th:text="${article.content}">Article text</div>
-
-            <p style="margin-top: 26px;">
-                <a th:href="@{/articles}">&laquo; Back to all articles</a>
-            </p>
-        </section>
-    </main>
+    <div class="panel-card">
+        <div class="article-body" th:text="${article.content}">Article text</div>
+        <p style="margin-top:26px;">
+            <a th:href="@{/articles}">&laquo; Back to all articles</a>
+        </p>
+    </div>
 </div>
 
 <footer th:replace="~{fragments/layout :: footer}"></footer>

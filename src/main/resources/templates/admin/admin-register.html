@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<!-- Name: Zijian Zheng / Student ID: 1580881 / BIT235 Assessment 2 Part B -->
+<head th:replace="~{fragments/layout :: head('Register an Admin')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<div class="auth-wrap">
+    <div class="auth-card">
+        <img th:src="@{/images/logo.svg}" alt="MP Wiki logo" class="logo-big">
+        <h1>Register an Admin</h1>
+        <p class="subtitle">Create an administrator account</p>
+
+        <div class="flash error" th:if="${error}" th:text="${error}"></div>
+
+        <form th:action="@{/admin/register}" method="post" id="registerForm">
+            <div class="form-row">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" required minlength="3" maxlength="30"
+                       th:value="${username}" placeholder="e.g. Shupeng">
+            </div>
+
+            <div class="form-row">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required minlength="3" maxlength="60">
+            </div>
+
+            <div class="form-row">
+                <label for="confirmPassword">Confirm password</label>
+                <input type="password" id="confirmPassword" name="confirmPassword" required minlength="3" maxlength="60">
+            </div>
+
+            <button type="submit" class="btn">Create Admin account</button>
+        </form>
+
+        <p class="auth-foot"><a th:href="@{/admin}">Back to Admin</a></p>
+    </div>
+</div>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>
